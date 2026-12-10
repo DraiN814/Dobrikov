@@ -83,3 +83,32 @@
 история веток разошлась, Git создал коммит слияния `6f3a8dd`.
 
 ![Граф после слияния mybranch в master](screenshots/23-merge-graph.webp)
+
+## 6. Конфликт в file.txt
+
+В `branch1` и `master` добавил `file.txt` с разными строками.
+При слиянии Git показал конфликт `add/add`. Удалил маркеры конфликта,
+оставил обе строки и завершил слияние коммитом `4cc6e42`.
+
+![Коммит с file.txt в branch1](screenshots/24-branch1-commit.webp)
+![Граф перед слиянием](screenshots/25-file-before-merge.webp)
+![Конфликт в file.txt](screenshots/26-file-conflict.webp)
+![Содержимое файла и граф после слияния](screenshots/27-file-resolution.webp)
+
+## 7. Конфликт в mergesort.py
+
+Создал исходный `mergesort.py` на `master`. В ветке `Mergesort-Impl`
+заменил его кодом из `righty.py`, а на `master` — кодом из `lefty.py`.
+При слиянии Git показал конфликт изменений в одном файле.
+
+![Исходная версия и создание ветки](screenshots/28-mergesort-base.webp)
+![Версия righty.py в Mergesort-Impl](screenshots/29-mergesort-righty.webp)
+![Версия lefty.py на master](screenshots/30-mergesort-lefty.webp)
+![Конфликт в mergesort.py](screenshots/31-mergesort-conflict.webp)
+
+В `merge_sort2` оставил порядок `left`, `right` из `lefty.py`.
+В `merge_sort4` использовал имя `fourth` из `righty.py`.
+Проверил обе функции на списке `[4, -2, 4, 0, 7, 1]`.
+Обе вернули `[-2, 0, 1, 4, 4, 7]`. Слияние завершил коммитом `d2b3086`.
+
+![Проверка функций и итоговый граф](screenshots/32-mergesort-resolution.webp)
