@@ -43,3 +43,43 @@
 а `file2.txt` со знаком `+`.
 
 ![Сравнение веток](screenshots/11-branch-diff.webp)
+
+## 4. Работа с индексом и восстановление файла
+
+На ветке `mybranch` добавил в `sort.c` функцию `main` с массивом `{4, 2, 0}`.
+До `git add` изменение показывал `git diff`, а после добавления в индекс —
+`git diff --staged`.
+
+![До добавления в индекс](screenshots/12-diff-before-add.webp)
+![После добавления в индекс](screenshots/13-diff-after-add.webp)
+
+Удалил `2` из рабочего файла. В индексе остался массив `{4, 2, 0}`,
+а в рабочей версии был `{4, 0}`. Поэтому `git status` показал `sort.c` дважды.
+Через `git restore --staged sort.c` снял правку с индекса, затем добавил
+и закоммитил версию с двумя числами.
+
+![Сравнение двух версий](screenshots/14-diff-two-versions.webp)
+![Две записи sort.c в статусе](screenshots/15-status-two-versions.webp)
+![Коммит с main](screenshots/16-main-commit.webp)
+
+Временно добавил вывод `hello git`. Команда `git restore sort.c` вернула
+файл к версии из индекса. Временный вывод исчез, а `main` осталась.
+
+![Временный printf](screenshots/17-temporary-printf.webp)
+![Статус до восстановления](screenshots/18-status-before-restore.webp)
+![Файл и статус после восстановления](screenshots/19-after-restore.webp)
+
+## 5. Слияние веток
+
+Создал `greeting.txt` в `mybranch` и записал в него `hello`. В ветке
+`feature/uppercase` заменил `hello` на `HELLO`. При слиянии Git передвинул
+`mybranch` на существующий коммит с `HELLO` и вывел `Fast-forward`.
+
+![Коммиты с greeting.txt](screenshots/20-greeting-commits.webp)
+![Ветка feature/uppercase](screenshots/21-uppercase-branch.webp)
+![Слияние fast-forward](screenshots/22-fast-forward.webp)
+
+Удалил `feature/uppercase` и слил `mybranch` в `master`. Поскольку
+история веток разошлась, Git создал коммит слияния `6f3a8dd`.
+
+![Граф после слияния mybranch в master](screenshots/23-merge-graph.webp)
